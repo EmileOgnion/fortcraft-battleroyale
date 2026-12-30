@@ -1,0 +1,77 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #000; font-family: 'Roboto', sans-serif; }
+#game-canvas { position: fixed; inset: 0; display: block; }
+.hidden { display: none !important; }
+
+#hud { position: fixed; inset: 0; pointer-events: none; color: #fff; }
+
+#storm-vignette {
+  position: fixed; inset: 0; pointer-events: none;
+  box-shadow: inset 0 0 150px 60px rgba(156, 39, 176, 0);
+  transition: box-shadow 0.3s;
+}
+
+#top-left { position: absolute; top: 10px; left: 10px; font-family: 'Russo One'; font-size: 13px; }
+#ping-warning { color: #FFEB3B; background: rgba(0,0,0,0.6); padding: 4px 10px; border-radius: 6px; margin-bottom: 4px; }
+#debug-panel { background: rgba(0,0,0,0.6); padding: 6px 10px; border-radius: 6px; white-space: pre; }
+
+#top-right { position: absolute; top: 10px; right: 10px; text-align: right; font-family: 'Russo One'; }
+#alive-count, #kill-count { font-size: 16px; text-shadow: 1px 1px 2px #000; margin-bottom: 2px; }
+#minimap { width: 150px; height: 150px; border-radius: 50%; overflow: hidden; border: 2px solid #fff; background: rgba(0,0,0,0.5); margin: 6px 0; }
+#killfeed { font-size: 14px; font-family: 'Roboto'; text-align: right; }
+#killfeed div { background: rgba(0,0,0,0.5); padding: 2px 8px; margin-top: 3px; border-radius: 4px; }
+#killfeed div.self-kill { color: #FFD700; }
+
+#prompt, #build-warning {
+  position: absolute; left: 50%; transform: translateX(-50%); bottom: 170px;
+  font-family: 'Roboto'; font-size: 18px; font-weight: bold; color: #fff;
+  background: rgba(0,0,0,0.75); padding: 10px 24px; border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.3); text-align: center;
+}
+#build-warning { color: #F44336; border-color: rgba(244,67,54,0.5); }
+#build-warning.mat-warning { color: #FFEB3B; border-color: rgba(255,235,59,0.5); }
+
+#bottom-center { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.bar { position: relative; width: 300px; height: 20px; border-radius: 10px; border: 2px solid #000; overflow: hidden; background: #222; }
+.fill { position: absolute; inset: 0; width: 100%; }
+.shield-fill { background: linear-gradient(180deg, #2196F3, #1565C0); }
+.health-fill { background: linear-gradient(180deg, #4CAF50, #2E7D32); }
+.bar-label { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; text-shadow: 1px 1px 2px #000; }
+
+#weapon-slots { display: flex; gap: 6px; margin-top: 6px; }
+.slot { width: 60px; height: 60px; background: rgba(0,0,0,0.6); border: 2px solid #fff; border-radius: 6px; position: relative; font-size: 10px; text-align: center; }
+.slot.active { border-width: 4px; background: rgba(255,255,255,0.2); }
+.slot .rarity-line { position: absolute; bottom: 0; left: 0; right: 0; height: 3px; }
+.slot .ammo { position: absolute; bottom: 2px; right: 4px; font-family: 'Russo One'; }
+
+#bottom-right { position: absolute; right: 16px; bottom: 20px; }
+#materials { display: flex; flex-direction: column; gap: 4px; font-family: 'Russo One'; font-size: 16px; text-shadow: 1px 1px 2px #000; }
+
+#supply-progress { position: absolute; left: 50%; top: 40%; transform: translateX(-50%); width: 200px; height: 8px; background: rgba(0,0,0,0.5); border-radius: 4px; overflow: hidden; }
+#supply-progress-fill { height: 100%; width: 0%; background: #FFD700; }
+
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; z-index: 50; }
+#map-inner { width: 800px; height: 800px; background: rgba(20,60,20,0.6); border: 2px solid #fff; }
+#inv-grid { display: grid; grid-template-columns: repeat(5, 70px); grid-gap: 6px; }
+#inv-grid div { width: 70px; height: 70px; background: rgba(255,255,255,0.1); border: 1px solid #fff; }
+
+#end-screen button, #disconnect-screen button { font-family: 'Russo One'; padding: 10px 24px; margin: 8px; border: none; border-radius: 6px; background: #FF9800; color: #000; cursor: pointer; }
+#victory-banner {
+  font-family: 'Bangers'; font-size: 80px; color: #FFD700;
+  text-shadow: 0 0 20px #FFD700, 0 0 40px #FF9800;
+}
+#end-stats { font-family: 'Roboto'; font-size: 20px; margin: 16px 0; text-align: center; line-height: 1.8; }
+
+#confetti-layer { position: fixed; inset: 0; pointer-events: none; z-index: 60; overflow: hidden; }
+.confetto { position: absolute; top: -10px; width: 8px; height: 8px; }
+
+#lobby-overlay { position: fixed; inset: 0; pointer-events: none; z-index: 5; display: flex; flex-direction: column; align-items: center; }
+#lobby-title { font-family: 'Bangers'; font-size: 60px; color: #FFD700; text-align: center; margin-top: 30px; text-shadow: 2px 2px 6px #000; }
+#room-code-display { font-family: 'Russo One'; font-size: 28px; color: #fff; background: rgba(0,0,0,0.6); padding: 6px 20px; border-radius: 8px; margin-top: 10px; }
+#invite-copy-btn, .color-swatch, #preset-chat button { pointer-events: all; }
+#invite-copy-btn { margin-top: 10px; font-family: 'Russo One'; padding: 8px 18px; border: none; border-radius: 6px; background: #2196F3; color: #fff; cursor: pointer; }
+#copy-toast { color: #4CAF50; font-weight: bold; margin-top: 6px; }
+#color-picker { display: flex; gap: 8px; margin-top: 10px; }
+.color-swatch { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; cursor: pointer; }
+#preset-chat { position: absolute; bottom: 20px; display: flex; gap: 8px; }
+#preset-chat button { font-family: 'Roboto'; padding: 6px 12px; border-radius: 6px; border: none; background: rgba(255,255,255,0.85); cursor: pointer; }

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FortCraft Battle Royale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Russo+One&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <!-- ============ HUD ============ -->
+  <div id="hud" class="hidden">
+    <div id="storm-vignette"></div>
+
+    <div id="top-left">
+      <div id="ping-warning" class="hidden"></div>
+      <div id="debug-panel" class="hidden"></div>
+    </div>
+
+    <div id="top-right">
+      <div id="alive-count">生存：30/30</div>
+      <div id="kill-count">排除数：0</div>
+      <div id="minimap"><canvas id="minimap-canvas" width="150" height="150"></canvas></div>
+      <div id="killfeed"></div>
+    </div>
+
+    <div id="prompt" class="hidden"></div>
+    <div id="build-warning" class="hidden"></div>
+
+    <div id="bottom-center">
+      <div id="shield-bar" class="bar"><div class="fill shield-fill"></div><span class="bar-label">100/100</span></div>
+      <div id="health-bar" class="bar"><div class="fill health-fill"></div><span class="bar-label">100/100</span></div>
+      <div id="weapon-slots"></div>
+    </div>
+
+    <div id="bottom-right">
+      <div id="materials">
+        <div class="mat" id="mat-wood">🪵 <span>0</span></div>
+        <div class="mat" id="mat-stone">🪨 <span>0</span></div>
+        <div class="mat" id="mat-metal">⚙ <span>0</span></div>
+      </div>
+    </div>
+
+    <div id="supply-progress" class="hidden"><div id="supply-progress-fill"></div></div>
+  </div>
+
+  <!-- ============ 画面類 ============ -->
+  <div id="map-screen" class="overlay hidden"><div id="map-inner">マップ（Mで閉じる）</div></div>
+  <div id="inventory-screen" class="overlay hidden"><div id="inv-grid"></div></div>
+
+  <div id="disconnect-screen" class="overlay hidden">
+    <h2>サーバーとの接続が切断されました</h2>
+    <button id="back-to-lobby-btn">ロビーに戻る</button>
+  </div>
+
+  <div id="end-screen" class="overlay hidden">
+    <div id="victory-banner" class="hidden">VICTORY ROYALE</div>
+    <div id="end-stats"></div>
+    <div class="end-buttons">
+      <button id="replay-btn">もう一度プレイ</button>
+      <button id="lobby-btn">ロビーに戻る</button>
+    </div>
+  </div>
+  <div id="confetti-layer" class="hidden"></div>
+
+  <!-- ============ カスタムロビー装飾（Playroom UIの上に重ねる） ============ -->
+  <div id="lobby-overlay">
+    <h1 id="lobby-title">FORTCRAFT<br>BATTLE ROYALE</h1>
+    <div id="room-code-display"></div>
+    <button id="invite-copy-btn">招待をコピー</button>
+    <div id="copy-toast" class="hidden">招待メッセージをコピーしました！</div>
+    <div id="color-picker"></div>
+    <div id="preset-chat">
+      <button data-msg="こんにちは">こんにちは</button>
+      <button data-msg="よろしく">よろしく</button>
+      <button data-msg="開始しよう">開始しよう</button>
+      <button data-msg="待って">待って</button>
+    </div>
+  </div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.module.js",
+    "playroomkit": "https://unpkg.com/playroomkit@0.22.0/dist/index.esm.js"
+  }
+}
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

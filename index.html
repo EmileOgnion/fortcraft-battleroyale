@@ -70,9 +70,25 @@
   <div id="lobby-overlay">
     <h1 id="lobby-title">FORTCRAFT<br>BATTLE ROYALE</h1>
     <div id="room-code-display"></div>
-    <button id="invite-copy-btn">招待をコピー</button>
+    <button id="invite-copy-btn">招待をコピー（招待リンクを持つ人だけチャット可）</button>
     <div id="copy-toast" class="hidden">招待メッセージをコピーしました！</div>
     <div id="color-picker"></div>
+
+    <div id="skin-panel">
+      <label class="skin-btn" for="skin-file-input">🖼 好きな画像をスキンにする</label>
+      <input type="file" id="skin-file-input" accept="image/*" class="hidden-input">
+      <button id="camera-btn" class="skin-btn">📷 顔を撮影して貼り付ける</button>
+    </div>
+
+    <div id="lobby-chat-box">
+      <div id="lobby-chat-log" class="chat-log"></div>
+      <div id="chat-locked-notice" class="hidden">招待リンクから参加したメンバーのみチャットできます</div>
+      <form id="lobby-chat-form" class="chat-form">
+        <input id="lobby-chat-input" maxlength="200" placeholder="メッセージを入力...">
+        <button type="submit">送信</button>
+      </form>
+    </div>
+
     <div id="preset-chat">
       <button data-msg="こんにちは">こんにちは</button>
       <button data-msg="よろしく">よろしく</button>
@@ -80,6 +96,27 @@
       <button data-msg="待って">待って</button>
     </div>
   </div>
+
+  <!-- ============ カメラ撮影モーダル ============ -->
+  <div id="camera-modal" class="overlay hidden">
+    <video id="camera-video" autoplay playsinline muted></video>
+    <canvas id="camera-preview-canvas" class="hidden"></canvas>
+    <div class="camera-buttons">
+      <button id="camera-shot-btn">📸 撮影してそのまま貼り付け</button>
+      <button id="camera-close-btn">閉じる</button>
+    </div>
+  </div>
+
+  <!-- ============ ゲーム中チャット・エモート ============ -->
+  <div id="ingame-chat" class="hidden">
+    <div id="ingame-chat-log" class="chat-log"></div>
+    <div id="ingame-chat-locked" class="hidden">招待リンクから参加したメンバーのみチャットできます</div>
+    <form id="ingame-chat-form" class="chat-form">
+      <input id="ingame-chat-input" maxlength="200" placeholder="Tで開く・Enterで送信">
+      <button type="submit">送信</button>
+    </form>
+  </div>
+  <div id="emote-bar"></div>
 
 <script type="importmap">
 {
